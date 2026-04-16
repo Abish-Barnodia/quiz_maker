@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0d0d18;
+  --color-foreground: #e9e6f7;
+  
+  --color-primary: #ba9eff;
+  --color-primary-dim: #8455ef;
+  --color-secondary: #9492ff;
+  --color-tertiary: #c890ff;
+  
+  --color-surface-lowest: #000000;
+  --color-surface-low: #12121e;
+  --color-surface: #0d0d18;
+  --color-surface-high: #1e1e2d;
+  --color-surface-highest: #242434;
+  --color-surface-bright: #2b2a3c;
+  --color-surface-variant: #242434;
+  
+  --color-on-surface: #e9e6f7;
+  --color-on-surface-variant: #aba9b9;
+  
+  --color-outline: #757482;
+  --color-outline-variant: #474754;
+
+  --color-error: #ff6e84;
+  --color-success: #22c55e;
+  
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space);
+}
+
+:root {
+  --background: #0d0d18;
+  --foreground: #e9e6f7;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background-color: rgba(36, 36, 52, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(71, 71, 84, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(186, 158, 255, 0.1);
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-tertiary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Primary Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dim));
+  color: #0d0d18;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 0 15px rgba(186, 158, 255, 0.4);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 25px rgba(186, 158, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Ghost Button */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid rgba(71, 71, 84, 0.4);
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(186, 158, 255, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-lowest);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-highest);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline-variant);
+}
+
+/* Dashed border animation */
+@keyframes dash-scroll {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
